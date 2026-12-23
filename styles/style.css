@@ -219,11 +219,13 @@ header {
 }
 .list__item {
     display: flex;
+    align-items: center;
     gap: 6px;
 }
 .list__item__check {
     border: 2px solid var(--gray);
     flex: 0 0 21px;
+    height: 25px;
     border-radius: 7px;
     background: transparent;
     cursor: pointer;
@@ -250,7 +252,7 @@ header {
 .list__item span {
     font-size: 16px;
     font-weight: 600;
-    margin-top: 1px;
+    margin-top: 3px;
 }
 .list__item:has(.list__item__checkbox:checked) span {
     color: var(--done-list);
@@ -297,4 +299,19 @@ footer {
     font-size: 12px;
     font-weight: 700;
     margin-top: 45px;
+}
+
+@media screen and (max-width: 450px) {
+    body {
+        padding: 18px;
+    }
+    .container {
+        padding: 24px 28px;
+    }
+    .list__order {
+        gap: 3px;
+    }
+    .list__order__label {
+        padding: 6px 9px;
+    }
 }
