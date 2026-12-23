@@ -1,0 +1,299 @@
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../fonts/Vazirmatn-Regular.ttf") format("truetype");
+    font-weight: 400;
+}
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../fonts/Vazirmatn-Medium.ttf") format("truetype");
+    font-weight: 500;
+}
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../fonts/Vazirmatn-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+}
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../fonts/Vazirmatn-Bold.ttf") format("truetype");
+    font-weight: 700;
+}
+
+:root {
+    --ink: #1f2940;
+    --muted: #8a91a3;
+    --line: #e8e9ef;
+    --white-gray: #fbfbfd;
+    --line-2: #bbb6e9; 
+    --purple: #6b63cb;
+    --purple-black: #5d55ba;
+    --purple-soft: #f0effc;
+    --peach: #f4aa89;
+    --mint: #73bba3;
+    --gold: #edc56b;
+    --blue: #7aadd3;
+    --bg: #f7f7fa;
+    --first-bg: rgba(255, 219, 190, .78);
+    --second-bg: rgba(192, 210, 237, .65);
+    --shadow: rgba(107, 99, 203, .08);
+    --pink: #d66d72;
+    --gray: #d6d8e2;
+    --done-list: #aaaebe;
+    --delelte-item: #bbbcca;
+    --bg-delete: #fff1f1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Vazirmatn";
+    font-weight: 400;
+    margin: 0 auto;
+    background: radial-gradient(circle at 12% 20%, var(--first-bg), transparent 20%), radial-gradient(circle at 80% 78%, var(--second-bg), transparent 20%), var(--bg);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+svg {
+    width: 24px;
+    color: white;
+}
+button {
+    border: none;
+    outline: none;
+    background: none;
+}
+ul {
+    list-style: none;
+}
+.container {
+    padding: 28px 34px 28px;
+    width: min(780px, 100%);
+    min-height: 620px;
+    background-color: rgba(255, 255, 255, .94);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 24px 56px rgba(84, 82, 120, 0.16);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+.header__info {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    gap: 12px;
+}
+.header__logo {
+    box-shadow: 0 8px 18px rgba(107, 99, 203, .24);
+}
+.header__logo , .input-btn{
+    background-color: var(--purple);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+}
+.header__name {
+    font-size: 25px;
+    letter-spacing: -0.5px;
+}
+.header__date {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.main__input {
+    display: flex;
+    gap: 12px;
+}
+.input {
+    width: 100%;
+    padding: 0 17px;
+    font: inherit;
+    font-weight: 400;
+    border: 1px solid var(--line);
+    outline: 0;
+    border-radius: 14px;
+    background-color: var(--white-gray);
+}
+.input:focus {
+    background-color: white;
+    box-shadow: 0 0 0 4px var(--shadow);
+    border-color: var(--line-2) ;
+}
+.input-btn {
+    flex: 0 0 52px;
+    height: 52px;
+    color: var(--bg);
+    font-size: 24px;
+}
+.input-btn:hover {
+    background-color: var(--purple-black);
+    transition: all 200ms ease;
+    transform: translateY(-1px);
+}
+
+.main__list-order {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 18px 0;
+    position: relative;
+    height: 54px;
+}
+.list__order {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.list__order__label, .list__delete button {
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 11px;
+}
+.list__order:has(#list__order__radio-1:checked) [for="list__order__radio-1"],.list__order:has(#list__order__radio-2:checked) [for="list__order__radio-2"],.list__order:has(#list__order__radio-3:checked) [for="list__order__radio-3"]  {
+    background-color: var(--purple-soft);
+    color: var(--purple);
+    border-radius: 9px;
+}
+.list__order input {
+    appearance: none;
+    pointer-events: none;
+}
+.lists__delete button {
+    font-family: "Vazirmatn";
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 200ms 50ms ease-in;
+}
+.lists__delete button:hover {
+    color: var(--pink);
+}
+.main__list-order::after{
+    content: "";
+    width: 100%;
+    height: 1px;
+    background-color: var(--line);
+    position: absolute;
+    bottom: 0;
+}
+
+@keyframes listdone {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.lists li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin-bottom: 22px;
+}
+.list__item {
+    display: flex;
+    gap: 6px;
+}
+.list__item__check {
+    border: 2px solid var(--gray);
+    flex: 0 0 21px;
+    border-radius: 7px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 200ms ease-in;
+    display: grid;
+    place-items: center;
+}
+.list__item:has(.list__item__checkbox:checked) .list__item__check {
+    border-radius: 7px;
+    background: var(--purple);
+}
+.list__item__check svg {
+    width: 21px;
+    height: 21px;
+    opacity: 0;
+}
+.list__item:has(.list__item__checkbox:checked) .list__item__check svg {
+    opacity: 1;
+}
+.list__item__checkbox {
+    appearance: none;
+    pointer-events: none;
+}
+.list__item span {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 1px;
+}
+.list__item:has(.list__item__checkbox:checked) span {
+    color: var(--done-list);
+    text-decoration: line-through;
+}
+.list__item--checked {
+    animation: listdone 200ms ease;
+}
+
+.list__delete button {
+    display: grid;
+    place-items: center;
+    transition: all 200ms ease-in;
+    background-color: transparent;
+    height: 34px;
+    flex: 0 0 34px;
+}
+.list__delete svg {
+    color: var(--delelte-item);
+    width: 18px;
+    height: 18px;
+}
+.list__delete:hover button {
+    background-color: var(--bg-delete);
+    border-radius: 9px;
+}
+.list__delete:hover svg {
+    color: var(--pink);
+}
+.lists li::after{
+    content: "";
+    width: 100%;
+    height: 1px;
+    background-color: var(--line);
+    position: absolute;
+    bottom: -12px;
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 45px;
+}

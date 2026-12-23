@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TodoList</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header__info">
+                <span class="header__logo">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M7 12.5l3.2 3.2L17.8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </span>
+                <h1 class="header__name">کارهای من</h1>
+            </div>
+            <div class="header__date">
+                <p>سه‌شنبه, 2 دی</p>
+            </div>
+        </header>
+        <main>
+            <div class="main__input">
+                <input type="text" name="works" class="input" placeholder="افزدون کار جدید...">
+                <button class="input-btn">+</button>
+            </div>
+            <div class="main__list-order">
+                <div class="list__order">
+                    <label type="button" class="list__order__label"  for="list__order__radio-1">همه</label>
+                    <label type="button" class="list__order__label"  for="list__order__radio-2">باقی‌مانده</label>
+                    <label type="button" class="list__order__label"  for="list__order__radio-3">تکمیل‌شده</label>
+                    <input type="radio" name="list__order__radio" id="list__order__radio-1" checked>
+                    <input type="radio" name="list__order__radio" id="list__order__radio-2">
+                    <input type="radio" name="list__order__radio" id="list__order__radio-3">
+                </div>
+                <div class="lists__delete">
+                    <button>حذف تکمیل‌‌‌ها</button>
+                </div>
+            </div>
+            <div class="main__lists">
+                <ul class="lists">
+                </ul>
+            </div>
+        </main>
+        <footer>
+            <p class="footer__first"><span>0</span>  کار باقی‌مانده</p>
+            <p class="footer__second"><span>0</span>% تکمیل شده </p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.23/dayjs.min.js"></script>
+    <script type="module" src="scripts/index.js"></script>
+</body>
+</html>
