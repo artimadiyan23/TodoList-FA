@@ -298,3 +298,18 @@ footer {
     font-weight: 700;
     margin-top: 45px;
 }
+
+@media screen and (max-width: 450px) {
+    body {
+        padding: 18px;
+    }
+    .container {
+        padding: 24px 28px;
+    }
+    .list__order {
+        gap: 3px;
+    }
+    .list__order__label {
+        padding: 6px 9px;
+    }
+}
