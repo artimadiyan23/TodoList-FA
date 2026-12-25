@@ -219,11 +219,13 @@ header {
 }
 .list__item {
     display: flex;
+    align-items: start;
     gap: 6px;
 }
 .list__item__check {
     border: 2px solid var(--gray);
     flex: 0 0 21px;
+    height: 25px;
     border-radius: 7px;
     background: transparent;
     cursor: pointer;
